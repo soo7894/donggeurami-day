@@ -27,6 +27,7 @@ python -m http.server 4173
 - `assets/episode-01-original-captioned.png`: 무료 Gaegu 글꼴로 멘트를 합성한 공유용 완성 이미지
 - `assets/font-samples.png`: SIL OFL 1.1 무료 한글 글씨체 5종 비교표
 - `assets/font-samples/`: 비교표에 사용한 공식 글꼴 파일과 각 라이선스 원문
+- `assets/ssoo-smile-signature.png`: 원작 페이지 오른쪽 하단에 사용하는 손그림 작가 서명
 - `assets/episode-01-original-traced.png`: 수정 전 원작 선화본
 - `assets/episode-01-original-pixels.png`: 원본 픽셀을 직접 추출한 보존용 네 컷
 - `index.html`: GitHub Pages 첫 화면에서 원작 선화본으로 연결

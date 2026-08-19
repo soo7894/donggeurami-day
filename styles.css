@@ -166,6 +166,11 @@ h1 em::after { content: ""; position: absolute; left: 2px; right: -10px; bottom:
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 footer { display: flex; justify-content: space-between; padding: 34px max(4vw,20px); color: var(--muted); background: var(--paper-deep); font-size: 11px; }
 footer a { border-bottom: 1px solid currentColor; }
+.original-footer { align-items: center; }
+.original-footer .footer-meta { display: grid; gap: 7px; }
+.original-footer .footer-meta p { margin: 0; }
+.creator-signature { display: block; width: 180px; height: 64px; margin-left: auto; overflow: hidden; flex: 0 0 auto; }
+.creator-signature img { display: block; width: 260px; height: auto; max-width: none; mix-blend-mode: multiply; transform: translate(-52px, -53px); }
 
 /* Original artwork archive */
 .restoration-page .site-header { position: relative; left: auto; transform: none; margin: 0 auto; }
@@ -229,6 +234,7 @@ footer a { border-bottom: 1px solid currentColor; }
   .afterword-label { margin-bottom: 10px; }
   .signature { justify-self: end; font-size: 45px; }
   footer { display: block; text-align: center; line-height: 1.8; }
+  .original-footer .creator-signature { margin: 16px 0 0 auto; }
   .restoration-hero { min-height: 500px; padding-top: 90px; }
   .restored-work, .source-compare { margin-bottom: 100px; }
   .restoration-note { grid-template-columns: 1fr; gap: 45px; padding: 50px 0; margin-bottom: 100px; }
