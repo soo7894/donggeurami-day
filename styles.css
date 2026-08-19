@@ -182,12 +182,12 @@ footer a { border-bottom: 1px solid currentColor; }
 .restored-spread img, .source-compare img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 22px 50px rgba(54,43,30,.12); }
 .restored-spread figcaption, .source-compare figcaption { margin-top: 14px; color: var(--muted); text-align: right; font: 15px var(--hand); }
 .original-captions { position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: 887 / 1774; pointer-events: none; }
-.original-captions p { position: absolute; margin: 0; padding: .08em .28em; color: var(--ink); background: transparent; font: 700 clamp(15px, 2.55vw, 31px)/1.05 var(--hand); letter-spacing: -.03em; white-space: nowrap; text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper); }
+.original-captions p { position: absolute; margin: 0; padding: .08em .28em; color: var(--ink); background: transparent; font: 700 clamp(15px, 2.55vw, 31px)/1.05 "Gaegu", cursive; letter-spacing: -.03em; white-space: nowrap; text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper); }
 .caption-one { left: 59%; top: 19%; transform: rotate(-4deg); }
-.caption-two-a { left: 8%; top: 32%; transform: rotate(-8deg); }
-.caption-two-b { right: 7%; top: 44%; transform: rotate(4deg); text-align: center; }
-.caption-three { right: 7%; top: 63%; transform: rotate(3deg); text-align: center; }
-.caption-four-a { left: 57%; top: 76.5%; transform: rotate(-5deg); color: var(--ink) !important; text-align: center; }
+.caption-two-a { left: 3%; top: 33.5%; transform: rotate(-4deg); }
+.caption-two-b { right: 7%; top: 44%; transform: rotate(4deg); text-align: center; line-height: 1.28 !important; }
+.caption-three { right: 7%; top: 63%; transform: rotate(3deg); text-align: center; line-height: 1.28 !important; }
+.caption-four-a { left: 6%; top: 88.9%; transform: rotate(-3deg); color: var(--ink) !important; text-align: center; line-height: 1.28 !important; }
 .caption-four-b { left: 7%; bottom: 2.8%; transform: rotate(-1deg); color: var(--ink) !important; background: rgba(248,243,233,.9) !important; border-radius: 45% 51% 44% 48%; }
 .font-sample-section { width: min(100% - 40px, 1040px); margin: 0 auto 120px; }
 .font-sample-card { display: block; color: var(--ink); text-decoration: none; }

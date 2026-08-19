@@ -25,10 +25,11 @@ def add_caption(
     color: tuple[int, int, int, int] = INK,
     centered: bool = False,
     paper_backing: bool = False,
+    line_spacing: int = -2,
 ) -> None:
     font = ImageFont.truetype(str(FONT_FILE), size=size)
     probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    box = probe.multiline_textbbox((0, 0), text, font=font, spacing=-2, align="center")
+    box = probe.multiline_textbbox((0, 0), text, font=font, spacing=line_spacing, align="center")
     width = ceil(box[2] - box[0] + 24)
     height = ceil(box[3] - box[1] + 18)
     label = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -42,7 +43,7 @@ def add_caption(
         fill=color,
         anchor="mm",
         align="center",
-        spacing=-2,
+        spacing=line_spacing,
     )
     label = label.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True)
     x, y = xy
@@ -74,10 +75,10 @@ with Image.open(SOURCE) as opened:
 
 # Positions mirror the captions on the four physical drawings.
 add_caption(canvas, "아침에 일어나.", (520, 330), 31, 4)
-add_caption(canvas, "바쁘다 바빠", (72, 558), 31, 8)
-add_caption(canvas, "청소도 하고,\n빨래도 하고.", (674, 758), 31, -4)
-add_caption(canvas, "책을 읽고,\n커피도 마시고.", (665, 1092), 31, -3)
-add_caption(canvas, "오예!!\n남편 왔다!!!", (550, 1352), 31, 5, INK, centered=True)
+add_caption(canvas, "바쁘다 바빠", (36, 594), 31, 4)
+add_caption(canvas, "청소도 하고,\n빨래도 하고.", (674, 752), 31, -4, line_spacing=7)
+add_caption(canvas, "책을 읽고,\n커피도 마시고.", (665, 1086), 31, -3, line_spacing=7)
+add_caption(canvas, "오예!!\n남편 왔다!!!", (54, 1572), 31, 3, INK, line_spacing=7)
 add_caption(
     canvas,
     "제일 신나는 시간! 남편 퇴근",
