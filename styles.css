@@ -166,11 +166,6 @@ h1 em::after { content: ""; position: absolute; left: 2px; right: -10px; bottom:
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 footer { display: flex; justify-content: space-between; padding: 34px max(4vw,20px); color: var(--muted); background: var(--paper-deep); font-size: 11px; }
 footer a { border-bottom: 1px solid currentColor; }
-.original-footer { align-items: center; }
-.original-footer .footer-meta { display: grid; gap: 7px; }
-.original-footer .footer-meta p { margin: 0; }
-.creator-signature { display: block; width: 180px; height: 64px; margin-left: auto; overflow: hidden; flex: 0 0 auto; }
-.creator-signature img { display: block; width: 260px; height: auto; max-width: none; mix-blend-mode: multiply; transform: translate(-52px, -53px); }
 
 /* Original artwork archive */
 .restoration-page .site-header { position: relative; left: auto; transform: none; margin: 0 auto; }
@@ -194,6 +189,7 @@ footer a { border-bottom: 1px solid currentColor; }
 .caption-three { right: 7%; top: 63%; transform: rotate(3deg); text-align: center; line-height: 1.28 !important; }
 .caption-four-a { left: 57.5%; top: 76.2%; transform: rotate(-5deg); color: var(--ink) !important; text-align: center; line-height: 1.35 !important; }
 .caption-four-b { left: 7%; bottom: 2.8%; transform: rotate(-1deg); color: var(--ink) !important; background: rgba(248,243,233,.9) !important; border-radius: 45% 51% 44% 48%; }
+.restored-spread .comic-signature { position: absolute; right: 4.7%; bottom: 2.5%; z-index: 2; display: block; width: 14%; height: auto; border: 0; box-shadow: none; mix-blend-mode: multiply; }
 .font-sample-section { width: min(100% - 40px, 1040px); margin: 0 auto 120px; }
 .font-sample-card { display: block; color: var(--ink); text-decoration: none; }
 .font-sample-card img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 22px 50px rgba(54,43,30,.12); }
@@ -234,7 +230,6 @@ footer a { border-bottom: 1px solid currentColor; }
   .afterword-label { margin-bottom: 10px; }
   .signature { justify-self: end; font-size: 45px; }
   footer { display: block; text-align: center; line-height: 1.8; }
-  .original-footer .creator-signature { margin: 16px 0 0 auto; }
   .restoration-hero { min-height: 500px; padding-top: 90px; }
   .restored-work, .source-compare { margin-bottom: 100px; }
   .restoration-note { grid-template-columns: 1fr; gap: 45px; padding: 50px 0; margin-bottom: 100px; }
