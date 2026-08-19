@@ -78,19 +78,19 @@ add_caption(canvas, "아침에 일어나.", (520, 330), 31, 4)
 add_caption(canvas, "바쁘다 바빠", (36, 594), 31, 4)
 add_caption(canvas, "청소도 하고,\n빨래도 하고.", (674, 752), 31, -4, line_spacing=7)
 add_caption(canvas, "책을 읽고,\n커피도 마시고.", (665, 1086), 31, -3, line_spacing=7)
-add_caption(canvas, "오예!!\n남편 왔다!!!", (560, 1350), 31, 5, INK, centered=True, line_spacing=7)
+add_caption(canvas, "오예!!\n어서와!!!", (560, 1346), 31, 5, INK, centered=True, line_spacing=10)
 add_caption(
     canvas,
     "제일 신나는 시간! 남편 퇴근",
-    (430, 1692),
+    (65, 1684),
     31,
     1,
     INK,
     centered=False,
     paper_backing=True,
 )
-for heart_x in (785, 806, 827):
-    add_outline_heart(canvas, (heart_x, 1711), 16)
+for heart_x in (420, 441, 462):
+    add_outline_heart(canvas, (heart_x, 1703), 16)
 
 canvas.convert("RGB").save(OUTPUT, optimize=True)
 print(OUTPUT)
