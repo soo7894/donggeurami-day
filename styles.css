@@ -182,13 +182,17 @@ footer a { border-bottom: 1px solid currentColor; }
 .restored-spread img, .source-compare img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 22px 50px rgba(54,43,30,.12); }
 .restored-spread figcaption, .source-compare figcaption { margin-top: 14px; color: var(--muted); text-align: right; font: 15px var(--hand); }
 .original-captions { position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: 887 / 1774; pointer-events: none; }
-.original-captions p { position: absolute; margin: 0; padding: .08em .28em; color: var(--ink); background: transparent; font: 700 clamp(13px, 2.15vw, 27px)/1.05 var(--hand); letter-spacing: -.03em; white-space: nowrap; text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper); }
+.original-captions p { position: absolute; margin: 0; padding: .08em .28em; color: var(--ink); background: transparent; font: 700 clamp(15px, 2.55vw, 31px)/1.05 var(--hand); letter-spacing: -.03em; white-space: nowrap; text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper); }
 .caption-one { left: 59%; top: 19%; transform: rotate(-4deg); }
 .caption-two-a { left: 8%; top: 32%; transform: rotate(-8deg); }
 .caption-two-b { right: 7%; top: 44%; transform: rotate(4deg); text-align: center; }
 .caption-three { right: 7%; top: 63%; transform: rotate(3deg); text-align: center; }
-.caption-four-a { left: 44%; top: 79%; transform: rotate(-6deg); color: var(--accent) !important; text-align: center; font-size: clamp(15px, 2.55vw, 31px) !important; }
-.caption-four-b { left: 50%; bottom: 3.2%; transform: translateX(-50%) rotate(-1deg); color: var(--accent) !important; background: rgba(248,243,233,.9) !important; border-radius: 45% 51% 44% 48%; font-size: clamp(15px, 2.45vw, 30px) !important; }
+.caption-four-a { left: 57%; top: 76.5%; transform: rotate(-5deg); color: var(--ink) !important; text-align: center; }
+.caption-four-b { left: 7%; bottom: 2.8%; transform: rotate(-1deg); color: var(--ink) !important; background: rgba(248,243,233,.9) !important; border-radius: 45% 51% 44% 48%; }
+.font-sample-section { width: min(100% - 40px, 1040px); margin: 0 auto 120px; }
+.font-sample-card { display: block; color: var(--ink); text-decoration: none; }
+.font-sample-card img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 22px 50px rgba(54,43,30,.12); }
+.font-sample-card span { display: block; margin-top: 14px; text-align: right; font: 700 18px var(--hand); }
 .restoration-note { width: min(100% - 40px, 1040px); margin: 0 auto 150px; padding: 70px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; }
 .restoration-note h2 { margin: 25px 0 0; font-size: clamp(30px, 4vw, 48px); font-weight: 400; line-height: 1.45; letter-spacing: -.05em; }
 .restoration-note ul { margin: 0; padding: 0; list-style: none; }

@@ -66,30 +66,30 @@ def add_outline_heart(canvas: Image.Image, xy: tuple[int, int], size: int = 16) 
         (x + size // 2, y + size),
     ]
     draw = ImageDraw.Draw(canvas)
-    draw.line(points, fill=ACCENT, width=2, joint="curve")
+    draw.line(points, fill=INK, width=2, joint="curve")
 
 
 with Image.open(SOURCE) as opened:
     canvas = opened.convert("RGBA")
 
 # Positions mirror the captions on the four physical drawings.
-add_caption(canvas, "아침에 일어나.", (520, 330), 29, 4)
-add_caption(canvas, "빨래와 함께~", (70, 560), 27, 8)
-add_caption(canvas, "청소도 하고,\n빨래도 하고.", (690, 767), 25, -4)
-add_caption(canvas, "책을 읽고,\n커피도 마시고.", (687, 1102), 25, -3)
-add_caption(canvas, "오예!!\n남편 왔다!!!", (470, 1398), 31, 6, ACCENT, centered=True)
+add_caption(canvas, "아침에 일어나.", (520, 330), 31, 4)
+add_caption(canvas, "바쁘다 바빠", (72, 558), 31, 8)
+add_caption(canvas, "청소도 하고,\n빨래도 하고.", (674, 758), 31, -4)
+add_caption(canvas, "책을 읽고,\n커피도 마시고.", (665, 1092), 31, -3)
+add_caption(canvas, "오예!!\n남편 왔다!!!", (550, 1352), 31, 5, INK, centered=True)
 add_caption(
     canvas,
     "제일 신나는 시간! 남편 퇴근",
-    (canvas.width // 2, 1672),
+    (65, 1684),
     31,
     1,
-    ACCENT,
-    centered=True,
+    INK,
+    centered=False,
     paper_backing=True,
 )
-for heart_x in (635, 656, 677):
-    add_outline_heart(canvas, (heart_x, 1691), 16)
+for heart_x in (420, 441, 462):
+    add_outline_heart(canvas, (heart_x, 1703), 16)
 
 canvas.convert("RGB").save(OUTPUT, optimize=True)
 print(OUTPUT)
