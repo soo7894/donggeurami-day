@@ -1,7 +1,7 @@
 """Render the shareable comic image with OFL-licensed Gaegu captions."""
 
 from pathlib import Path
-from math import ceil
+from math import ceil, cos, pi, sin
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -12,6 +12,12 @@ FONT_FILE = ROOT / "assets" / "fonts" / "Gaegu-Bold.ttf"
 OUTPUT = ROOT / "assets" / "episode-01-original-captioned.png"
 SIGNATURE_FILE = ROOT / "assets" / "ssoo-smile-signature.png"
 SIGNATURE_MARK = ROOT / "assets" / "ssoo-smile-signature-mark.png"
+PANEL_BOUNDS = [
+    (23, 24, 864, 438),
+    (23, 459, 864, 885),
+    (23, 907, 864, 1307),
+    (23, 1330, 864, 1751),
+]
 
 INK = (40, 39, 34, 255)
 ACCENT = (200, 86, 68, 255)
@@ -55,21 +61,27 @@ def add_caption(
 
 
 def add_outline_heart(canvas: Image.Image, xy: tuple[int, int], size: int = 16) -> None:
-    """Draw a tiny uneven outline heart without relying on a font glyph."""
-    x, y = xy
+    """Draw a smooth, anti-aliased outline heart that stays crisp when resized."""
+    scale = 4
+    raw_points = []
+    for step in range(241):
+        t = 2 * pi * step / 240
+        raw_points.append((16 * sin(t) ** 3, -(13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t))))
+    min_x, max_x = min(x for x, _ in raw_points), max(x for x, _ in raw_points)
+    min_y, max_y = min(y for _, y in raw_points), max(y for _, y in raw_points)
+    padding = 3 * scale
+    edge = size * scale
+    stamp = Image.new("RGBA", (edge + padding * 2, edge + padding * 2), (0, 0, 0, 0))
     points = [
-        (x + size // 2, y + size),
-        (x + 1, y + size // 2),
-        (x + 1, y + size // 4),
-        (x + size // 4, y),
-        (x + size // 2, y + size // 4),
-        (x + size * 3 // 4, y),
-        (x + size - 1, y + size // 4),
-        (x + size - 1, y + size // 2),
-        (x + size // 2, y + size),
+        (
+            padding + (point_x - min_x) / (max_x - min_x) * edge,
+            padding + (point_y - min_y) / (max_y - min_y) * edge,
+        )
+        for point_x, point_y in raw_points
     ]
-    draw = ImageDraw.Draw(canvas)
-    draw.line(points, fill=INK, width=2, joint="curve")
+    ImageDraw.Draw(stamp).line(points, fill=INK, width=2 * scale, joint="curve")
+    stamp = stamp.resize((size + 6, size + 6), Image.Resampling.LANCZOS)
+    canvas.alpha_composite(stamp, (xy[0] - 3, xy[1] - 3))
 
 
 def signature_mark() -> Image.Image:
@@ -113,13 +125,15 @@ add_caption(
     centered=False,
     paper_backing=True,
 )
+# Original placement: lower-right area of the husband's torso.
+add_caption(canvas, "남편", (631, 1680), 23, 0, INK, centered=True)
 for heart_x in (420, 441, 462):
     add_outline_heart(canvas, (heart_x, 1703), 16)
 
 signature = signature_mark()
-signature_x = canvas.width - signature.width - 42
-signature_y = canvas.height - signature.height - 44
-canvas.alpha_composite(signature, (signature_x, signature_y))
+signature = signature.resize((78, round(signature.height * 78 / signature.width)), Image.Resampling.LANCZOS)
+for _, _, right, bottom in PANEL_BOUNDS:
+    canvas.alpha_composite(signature, (right - signature.width - 20, bottom - signature.height - 17))
 
 canvas.convert("RGB").save(OUTPUT, optimize=True)
 print(OUTPUT)

@@ -28,7 +28,10 @@ python -m http.server 4173
 - `assets/font-samples.png`: SIL OFL 1.1 무료 한글 글씨체 5종 비교표
 - `assets/font-samples/`: 비교표에 사용한 공식 글꼴 파일과 각 라이선스 원문
 - `assets/ssoo-smile-signature.png`: 작가가 선택한 원본 손그림 서명
-- `assets/ssoo-smile-signature-mark.png`: 4번째 컷 오른쪽 아래에 합성하는 투명 서명 마크
+- `assets/ssoo-smile-signature-mark.png`: 모든 컷 오른쪽 아래에 넣는 투명 서명 마크
+- `assets/instatoon/warm/`: 밝은 크림 질감의 정사각형 인스타툰 업로드용 4장
+- `assets/instatoon/sage/`: 세이지 질감의 정사각형 인스타툰 비교용 4장
+- `assets/instatoon/preview-warm.jpg`: 밝은 크림 버전 4장 미리보기
 - `assets/episode-01-original-traced.png`: 수정 전 원작 선화본
 - `assets/episode-01-original-pixels.png`: 원본 픽셀을 직접 추출한 보존용 네 컷
 - `index.html`: GitHub Pages 첫 화면에서 원작 선화본으로 연결
